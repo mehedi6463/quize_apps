@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f3f3">
+    <title>Question 1 — Quiz App With Fixed Time</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="quiz-page">
+      <article class="exam-card" aria-labelledby="question-title">
+        <header class="exam-header">
+          <h1>Start Exam</h1>
+          <div class="exam-timer" aria-label="Time left: 9 seconds">
+            <span class="timer-caption">Time Left</span>
+            <time class="timer-value" datetime="PT9S">09</time>
+          </div>
+        </header>
+
+        <div class="exam-progress" aria-hidden="true"></div>
+
+        <section class="exam-content">
+          <h2 id="question-title">1. What Does HTML Stand For?</h2>
+          <ul class="exam-options" aria-label="Answer options">
+            <li>Hyper Text Preprocessor</li>
+            <li>Hyper Text Markup Language</li>
+            <li>Hyper Text Multiple Language</li>
+            <li>Hyper Tool Multi Language</li>
+          </ul>
+        </section>
+
+        <footer class="exam-footer">1 of 5 Questions</footer>
+      </article>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
