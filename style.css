@@ -1,5 +1,5 @@
 :root {
-  /* Shared palette keeps the welcome, rules, and exam screens consistent. */
+  /* Shared palette for the welcome, rules, and question cards. */
   --page-background: #f3f3f3;
   --surface: #fff;
   --text-primary: #24232b;
@@ -8,7 +8,16 @@
   --accent-hover: #3d60de;
   --blue-tint: rgb(61 96 222 / 8%);
   --blue-border: rgb(61 96 222 / 30%);
+  --answer-wrong-background: #f9dcdc;
+  --answer-wrong-border: #efc3c4;
+  --answer-wrong-text: #88434a;
+  --answer-correct-background: #d7ecdf;
+  --answer-correct-border: #bfddc8;
+  --answer-correct-text: #315f42;
   --card-shadow: 0 20px 50px rgb(6 7 11 / 12%);
+  --card-padding: 24px;
+  --heading-size: 20px;
+  --content-gap: 12px;
   font-family: "Playfair Display", Georgia, "Times New Roman", serif;
   color: var(--text-primary);
 }
@@ -37,7 +46,7 @@ button {
   top: 50%;
   left: 50%;
   width: min(400px, calc(100vw - 32px));
-  min-height: 580px;
+  height: 580px;
   overflow: hidden;
   transform: translate(-50%, -50%);
   border: 2px solid rgb(6 7 11 / 10%);
@@ -51,22 +60,44 @@ button {
   width: 100%;
 }
 
-.text h2,
-.text h3 {
-  margin: 20px 10px 10px;
+.image {
+  width: 100%;
+}
+
+.card h1,
+.card h2,
+.card h3 {
+  margin: 0;
+  font-size: var(--heading-size);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.text {
+  padding: var(--card-padding);
+}
+
+.text h2 + p,
+.text h3 + p {
+  margin-top: var(--content-gap);
 }
 
 .text p {
-  margin: 10px;
+  margin: 0;
   color: var(--text-secondary);
   line-height: 1.65;
 }
 
-.MyBtn a {
-  display: grid;
+.text section + section {
+  margin-top: 20px;
+}
+
+.MyBtn a,
+.MyBtn button {
   position: absolute;
   right: 0;
   bottom: 0;
+  display: grid;
   width: 150px;
   height: 50px;
   place-items: center;
@@ -74,70 +105,60 @@ button {
   border-radius: 40px 0 40px 0;
   background: var(--accent);
   color: var(--surface);
+  cursor: pointer;
   font-size: 15px;
   font-weight: 600;
   text-decoration: none;
   transition: background-color 0.3s ease-in-out;
 }
 
-.MyBtn a:hover {
+.MyBtn a:hover,
+.MyBtn button:hover {
   background: var(--accent-hover);
 }
 
-.landing-page,
-.quiz-page {
+body[data-page] {
   display: grid;
-  min-height: 100vh;
   place-items: center;
   padding: 16px;
-  background: var(--page-background);
 }
 
-.rules-card,
-.exam-card {
+body[data-page] .card {
   position: relative;
-  width: min(300px, calc(100vw - 32px));
-  height: min(544px, calc(100vh - 32px));
-  height: min(544px, calc(100svh - 32px));
-  min-height: 500px;
-  overflow: hidden;
-  border: 1px solid rgb(6 7 11 / 7%);
-  border-radius: 40px;
-  background: var(--surface);
-  box-shadow: var(--card-shadow);
-  color: var(--text-primary);
+  top: auto;
+  left: auto;
+  transform: none;
 }
 
-.rules-header {
+body[data-page="rules"] .image {
   display: flex;
   height: 57px;
   align-items: center;
-  padding: 0 25px;
+  padding: 0 var(--card-padding);
   border-bottom: 1px solid rgb(6 7 11 / 12%);
 }
 
-.rules-header h1 {
-  font-size: 16px;
-  line-height: 1.3;
+body[data-page="rules"] .image h1 {
+  line-height: 1.35;
 }
 
-.rules-list {
-  display: grid;
-  gap: 12px;
-  padding: 22px 22px 76px 43px;
-  font-size: 13px;
-  line-height: 1.8;
+body[data-page="rules"] .text ol {
+    display: grid;
+    gap: 14px;
+    padding-left: 20px;
+    font-size: 18px;
+    line-height: 2;
 }
 
-.rules-list li {
+body[data-page="rules"] .text li {
   padding-left: 1px;
 }
 
-.rules-list strong {
+body[data-page="rules"] .text strong {
   color: var(--accent-hover);
 }
 
-.rules-actions {
+body[data-page="rules"] .MyBtn {
   position: absolute;
   right: 0;
   bottom: 0;
@@ -146,47 +167,31 @@ button {
   justify-content: space-between;
 }
 
-.rules-actions a {
-  display: flex;
-  width: 120px;
-  height: 50px;
-  align-items: center;
-  justify-content: center;
-  background: var(--accent);
-  color: var(--surface);
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 0.3s ease-in-out;
+body[data-page="rules"] .MyBtn a {
+  position: static;
 }
 
-.rules-actions a:hover {
-  background: var(--accent-hover);
-}
-
-.rules-exit {
+body[data-page="rules"] .MyBtn a:first-child {
   border-radius: 0 40px 0 40px;
 }
 
-.rules-continue {
+body[data-page="rules"] .MyBtn a:last-child {
   border-radius: 40px 0 40px;
 }
 
-.exam-header {
+body[data-page="question"] .image {
+  padding-top: 16px;
+}
+
+body[data-page="question"] .image header {
   display: flex;
   height: 41px;
   align-items: center;
   justify-content: space-between;
-  padding: 0 28px;
-  margin-top: 16px;
+  padding: 0 var(--card-padding);
 }
 
-.exam-header h1 {
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.exam-timer {
+body[data-page="question"] .image header p {
   display: flex;
   height: 26px;
   align-items: stretch;
@@ -195,7 +200,7 @@ button {
   font-size: 13px;
 }
 
-.timer-caption {
+body[data-page="question"] .image header span {
   display: grid;
   padding: 0 7px;
   place-items: center;
@@ -203,7 +208,7 @@ button {
   color: var(--accent-hover);
 }
 
-.exam-timer .timer-value {
+body[data-page="question"] .image header time {
   display: grid;
   width: 42px;
   place-items: center;
@@ -213,43 +218,56 @@ button {
   font-variant-numeric: tabular-nums;
 }
 
-.exam-progress {
+body[data-page="question"] .image > div {
   width: 46%;
   height: 3px;
   margin-top: 18px;
   background: var(--accent-hover);
 }
 
-.exam-content {
-  padding: 0 28px;
-  margin-top: 34px;
+body[data-page="question"] .text {
+  padding: var(--card-padding);
 }
 
-.exam-content h2 {
-  margin-bottom: 28px;
-  font-size: 20px;
-  line-height: 1.6;
-}
-
-.exam-options {
+body[data-page="question"] .text ul {
   display: grid;
-  gap: 14px;
+  gap: 16px;
+  margin-top: 26px;
   list-style: none;
 }
 
-.exam-options li {
+body[data-page="question"] .text li {
   display: flex;
-  min-height: 49px;
+  min-height: 60px;
   align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   padding: 0 14px;
   border: 1px solid var(--blue-border);
   border-radius: 5px;
   background: var(--blue-tint);
-  font-size: 14px;
-  line-height: 1.35;
+  font-size: 16px;
+  line-height: 1.4;
 }
 
-.exam-footer {
+body[data-page="question"] .text li.wrong-answer {
+  border-color: var(--answer-wrong-border);
+  background: var(--answer-wrong-background);
+  color: var(--answer-wrong-text);
+}
+
+body[data-page="question"] .text li.correct-answer {
+  border-color: var(--answer-correct-border);
+  background: var(--answer-correct-background);
+  color: var(--answer-correct-text);
+}
+
+body[data-page="question"] .answer-state {
+  flex: 0 0 24px;
+  text-align: right;
+}
+
+body[data-page="question"] .MyBtn {
   position: absolute;
   right: 0;
   bottom: 0;
@@ -257,35 +275,24 @@ button {
   display: flex;
   height: 60px;
   align-items: center;
-  padding: 0 18px;
+  padding: 0 var(--card-padding);
   border-top: 1px solid rgb(6 7 11 / 12%);
   font-size: 14px;
 }
 
 @media (max-width: 370px) {
-  .rules-header {
-    padding-right: 20px;
-    padding-left: 20px;
+  body[data-page="rules"] .image {
+    padding-right: var(--card-padding);
+    padding-left: var(--card-padding);
   }
 
-  .rules-list {
-    gap: 10px;
-    padding-right: 16px;
-    padding-left: 37px;
+  body[data-page="rules"] .text ol {
+    gap: var(--content-gap);
   }
 
-  .exam-header {
-    padding-right: 20px;
-    padding-left: 20px;
-  }
-
-  .exam-content {
-    padding-right: 20px;
-    padding-left: 20px;
-  }
-
-  .exam-content h2 {
-    font-size: 19px;
+  body[data-page="question"] .image header {
+    padding-right: var(--card-padding);
+    padding-left: var(--card-padding);
   }
 }
 

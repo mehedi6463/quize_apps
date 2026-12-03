@@ -4,38 +4,46 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f3f3f3">
-    <title>Question 1 — Quiz App With Fixed Time</title>
+    <title>Question 2 — Quiz App With Fixed Time</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="style.css">
   </head>
-  <body>
-    <main class="quiz-page">
-      <article class="exam-card" aria-labelledby="question-title">
-        <header class="exam-header">
+  <body data-page="question">
+    <main class="card" aria-label="Question 2 of 5">
+      <div class="image">
+        <header>
           <h1>Start Exam</h1>
-          <div class="exam-timer" aria-label="Time left: 9 seconds">
-            <span class="timer-caption">Time Left</span>
-            <time class="timer-value" datetime="PT9S">09</time>
-          </div>
+          <p aria-label="Time left: 9 seconds">
+            <span>Time Left</span>
+            <time datetime="PT9S">09</time>
+          </p>
         </header>
+        <div aria-hidden="true"></div>
+      </div>
 
-        <div class="exam-progress" aria-hidden="true"></div>
+      <div class="text">
+        <h2>2. What does CSS stand for?</h2>
+        <ul aria-label="Answer options">
+          <li>Common Style Sheet</li>
+          <li class="wrong-answer">
+            Colorful Style Sheet
+            <span class="answer-state fa-solid fa-xmark" role="img" aria-label="Incorrect answer"></span>
+          </li>
+          <li>Computer Style Sheet</li>
+          <li class="correct-answer">
+            Cascading Style Sheet
+            <span class="answer-state fa-solid fa-check" role="img" aria-label="Correct answer"></span>
+          </li>
+        </ul>
+      </div>
 
-        <section class="exam-content">
-          <h2 id="question-title">1. What Does HTML Stand For?</h2>
-          <ul class="exam-options" aria-label="Answer options">
-            <li>Hyper Text Preprocessor</li>
-            <li>Hyper Text Markup Language</li>
-            <li>Hyper Text Multiple Language</li>
-            <li>Hyper Tool Multi Language</li>
-          </ul>
-        </section>
-
-        <footer class="exam-footer">1 of 5 Questions</footer>
-      </article>
+      <div class="MyBtn">
+        <p>2 of 5 Questions</p>
+        <button type="button">Next Question →</button>
+      </div>
     </main>
-    <script src="script.js"></script>
   </body>
 </html>

@@ -10,28 +10,26 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
   </head>
-  <body>
-    <main class="landing-page rules-page">
-      <section class="rules-card" aria-labelledby="rules-title">
-        <header class="rules-header">
-          <h1 id="rules-title">Some Rules of this Quiz</h1>
-        </header>
+  <body data-page="rules">
+    <main class="card" aria-label="Quiz rules">
+      <div class="image">
+        <h1>Some Rules of this Quiz</h1>
+      </div>
 
-        <ol class="rules-list">
+      <div class="text">
+        <ol>
           <li>You will have only <strong>15 seconds</strong> per each question.</li>
           <li>Once you select your answer, it can't be undone.</li>
           <li>You can't select any option once time goes off.</li>
           <li>You can't exit from the Quiz while you're playing.</li>
           <li>You'll get points on the basis of your correct answers.</li>
         </ol>
+      </div>
 
-        <footer class="rules-actions">
-          <a class="primary-button rules-exit" href="index.html">Exit Quiz</a>
-          <a class="primary-button rules-continue" href="question.html">
-            Continue <span aria-hidden="true">→</span>
-          </a>
-        </footer>
-      </section>
+      <div class="MyBtn">
+        <a href="index.html">Exit Quiz</a>
+        <a href="question.html">Continue →</a>
+      </div>
     </main>
   </body>
 </html>
