@@ -1,5 +1,4 @@
 :root {
-  /* Shared palette for the welcome, rules, and question cards. */
   --page-background: #f3f3f3;
   --surface: #fff;
   --text-primary: #24232b;
@@ -41,62 +40,72 @@ button {
   font: inherit;
 }
 
-.card {
-  position: absolute;
-  top: 50%;
-  left: 50%;
+body[data-page] {
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.home-card,
+.rules-card,
+.question-card {
+  position: relative;
   width: min(400px, calc(100vw - 32px));
   height: 580px;
   overflow: hidden;
-  transform: translate(-50%, -50%);
   border: 2px solid rgb(6 7 11 / 10%);
   border-radius: 40px;
   background: var(--surface);
   box-shadow: var(--card-shadow);
 }
 
-.image img {
+.home-image,
+.question-image {
+  width: 100%;
+}
+
+.home-image img {
   display: block;
   width: 100%;
 }
 
-.image {
-  width: 100%;
-}
-
-.card h1,
-.card h2,
-.card h3 {
+.home-card h1,
+.home-card h2,
+.home-card h3,
+.question-card h1,
+.question-card h2,
+.rules-card h1 {
   margin: 0;
   font-size: var(--heading-size);
   font-weight: 700;
   line-height: 1.35;
 }
 
-.text {
+.home-content,
+.rules-content,
+.question-content {
   padding: var(--card-padding);
 }
 
-.text h2 + p,
-.text h3 + p {
+.home-content h2 + p,
+.home-content h3 + p {
   margin-top: var(--content-gap);
 }
 
-.text p {
+.home-content p {
   margin: 0;
   color: var(--text-secondary);
   line-height: 1.65;
 }
 
-.text section + section {
+.home-content section + section {
   margin-top: 20px;
 }
 
-.MyBtn a,
-.MyBtn button {
-  position: absolute;
-  right: 0;
-  bottom: 0;
+.home-start-button,
+.exitBtn,
+.continueBtn,
+.question-next-button {
   display: grid;
   width: 150px;
   height: 50px;
@@ -112,25 +121,36 @@ button {
   transition: background-color 0.3s ease-in-out;
 }
 
-.MyBtn a:hover,
-.MyBtn button:hover {
+.home-start-button:hover,
+.exitBtn:hover,
+.continueBtn:hover,
+.question-next-button:hover {
   background: var(--accent-hover);
 }
 
-body[data-page] {
-  display: grid;
-  place-items: center;
-  padding: 16px;
+.rules-card.active {
+  animation: rules-card-enter 250ms ease-out;
 }
 
-body[data-page] .card {
-  position: relative;
-  top: auto;
-  left: auto;
-  transform: none;
+@keyframes rules-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-body[data-page="rules"] .image {
+.home-start-button {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+
+.rules-image {
   display: flex;
   height: 57px;
   align-items: center;
@@ -138,27 +158,27 @@ body[data-page="rules"] .image {
   border-bottom: 1px solid rgb(6 7 11 / 12%);
 }
 
-body[data-page="rules"] .image h1 {
+.rules-image h1 {
   line-height: 1.35;
 }
 
-body[data-page="rules"] .text ol {
-    display: grid;
-    gap: 14px;
-    padding-left: 20px;
-    font-size: 18px;
-    line-height: 2;
+.rules-list {
+  display: grid;
+  gap: 14px;
+  padding-left: 20px;
+  font-size: 18px;
+  line-height: 2;
 }
 
-body[data-page="rules"] .text li {
+.rules-list li {
   padding-left: 1px;
 }
 
-body[data-page="rules"] .text strong {
+.rules-list strong {
   color: var(--accent-hover);
 }
 
-body[data-page="rules"] .MyBtn {
+.rules-actions {
   position: absolute;
   right: 0;
   bottom: 0;
@@ -167,23 +187,19 @@ body[data-page="rules"] .MyBtn {
   justify-content: space-between;
 }
 
-body[data-page="rules"] .MyBtn a {
-  position: static;
-}
-
-body[data-page="rules"] .MyBtn a:first-child {
+.exitBtn {
   border-radius: 0 40px 0 40px;
 }
 
-body[data-page="rules"] .MyBtn a:last-child {
+.continueBtn {
   border-radius: 40px 0 40px;
 }
 
-body[data-page="question"] .image {
+.question-image {
   padding-top: 16px;
 }
 
-body[data-page="question"] .image header {
+.question-header {
   display: flex;
   height: 41px;
   align-items: center;
@@ -191,7 +207,7 @@ body[data-page="question"] .image header {
   padding: 0 var(--card-padding);
 }
 
-body[data-page="question"] .image header p {
+.question-timer {
   display: flex;
   height: 26px;
   align-items: stretch;
@@ -200,7 +216,7 @@ body[data-page="question"] .image header p {
   font-size: 13px;
 }
 
-body[data-page="question"] .image header span {
+.question-timer-label {
   display: grid;
   padding: 0 7px;
   place-items: center;
@@ -208,7 +224,7 @@ body[data-page="question"] .image header span {
   color: var(--accent-hover);
 }
 
-body[data-page="question"] .image header time {
+.question-time {
   display: grid;
   width: 42px;
   place-items: center;
@@ -218,25 +234,21 @@ body[data-page="question"] .image header time {
   font-variant-numeric: tabular-nums;
 }
 
-body[data-page="question"] .image > div {
+.question-progress {
   width: 46%;
   height: 3px;
   margin-top: 18px;
   background: var(--accent-hover);
 }
 
-body[data-page="question"] .text {
-  padding: var(--card-padding);
-}
-
-body[data-page="question"] .text ul {
+.question-options {
   display: grid;
   gap: 16px;
   margin-top: 26px;
   list-style: none;
 }
 
-body[data-page="question"] .text li {
+.question-option {
   display: flex;
   min-height: 60px;
   align-items: center;
@@ -250,24 +262,24 @@ body[data-page="question"] .text li {
   line-height: 1.4;
 }
 
-body[data-page="question"] .text li.wrong-answer {
+.question-option--wrong {
   border-color: var(--answer-wrong-border);
   background: var(--answer-wrong-background);
   color: var(--answer-wrong-text);
 }
 
-body[data-page="question"] .text li.correct-answer {
+.question-option--correct {
   border-color: var(--answer-correct-border);
   background: var(--answer-correct-background);
   color: var(--answer-correct-text);
 }
 
-body[data-page="question"] .answer-state {
+.question-answer-state {
   flex: 0 0 24px;
   text-align: right;
 }
 
-body[data-page="question"] .MyBtn {
+.question-actions {
   position: absolute;
   right: 0;
   bottom: 0;
@@ -280,28 +292,31 @@ body[data-page="question"] .MyBtn {
   font-size: 14px;
 }
 
+.question-next-button {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+
 @media (max-width: 370px) {
-  body[data-page="rules"] .image {
+  .question-header {
     padding-right: var(--card-padding);
     padding-left: var(--card-padding);
   }
 
-  body[data-page="rules"] .text ol {
+  .rules-list {
     gap: var(--content-gap);
-  }
-
-  body[data-page="question"] .image header {
-    padding-right: var(--card-padding);
-    padding-left: var(--card-padding);
   }
 }
 
 @media (max-height: 640px) {
-  .card {
-    position: relative;
-    top: auto;
-    left: auto;
+  body[data-page] {
+    place-items: start center;
+  }
+
+  .home-card,
+  .rules-card,
+  .question-card {
     margin: 24px auto;
-    transform: none;
   }
 }

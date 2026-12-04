@@ -12,38 +12,39 @@
     <link rel="stylesheet" href="style.css">
   </head>
   <body data-page="question">
-    <main class="card" aria-label="Question 2 of 5">
-      <div class="image">
-        <header>
+    <main class="question-card" aria-label="Question 2 of 5">
+      <div class="question-image">
+        <header class="question-header">
           <h1>Start Exam</h1>
-          <p aria-label="Time left: 9 seconds">
-            <span>Time Left</span>
-            <time datetime="PT9S">09</time>
+          <p class="question-timer" aria-label="Time left: 9 seconds">
+            <span class="question-timer-label">Time Left</span>
+            <time class="question-time" datetime="PT9S">09</time>
           </p>
         </header>
-        <div aria-hidden="true"></div>
+        <div class="question-progress" aria-hidden="true"></div>
       </div>
 
-      <div class="text">
+      <div class="question-content">
         <h2>2. What does CSS stand for?</h2>
-        <ul aria-label="Answer options">
-          <li>Common Style Sheet</li>
-          <li class="wrong-answer">
+        <ul class="question-options" aria-label="Answer options">
+          <li class="question-option">Common Style Sheet</li>
+          <li class="question-option question-option--wrong">
             Colorful Style Sheet
-            <span class="answer-state fa-solid fa-xmark" role="img" aria-label="Incorrect answer"></span>
+            <span class="question-answer-state fa-solid fa-xmark" role="img" aria-label="Incorrect answer"></span>
           </li>
-          <li>Computer Style Sheet</li>
-          <li class="correct-answer">
+          <li class="question-option">Computer Style Sheet</li>
+          <li class="question-option question-option--correct">
             Cascading Style Sheet
-            <span class="answer-state fa-solid fa-check" role="img" aria-label="Correct answer"></span>
+            <span class="question-answer-state fa-solid fa-check" role="img" aria-label="Correct answer"></span>
           </li>
         </ul>
       </div>
 
-      <div class="MyBtn">
-        <p>2 of 5 Questions</p>
-        <button type="button">Next Question →</button>
+      <div class="question-actions">
+        <p class="question-count">2 of 5 Questions</p>
+        <button class="question-next-button" type="button">Next Question →</button>
       </div>
     </main>
+    <script src="script.js"></script>
   </body>
 </html>

@@ -11,13 +11,13 @@
     <link rel="stylesheet" href="style.css">
   </head>
   <body data-page="rules">
-    <main class="card" aria-label="Quiz rules">
-      <div class="image">
+    <div class="rules-card active" aria-label="Quiz rules">
+      <div class="rules-image">
         <h1>Some Rules of this Quiz</h1>
       </div>
 
-      <div class="text">
-        <ol>
+      <div class="rules-content">
+        <ol class="rules-list">
           <li>You will have only <strong>15 seconds</strong> per each question.</li>
           <li>Once you select your answer, it can't be undone.</li>
           <li>You can't select any option once time goes off.</li>
@@ -26,10 +26,11 @@
         </ol>
       </div>
 
-      <div class="MyBtn">
-        <a href="index.html">Exit Quiz</a>
-        <a href="question.html">Continue →</a>
+      <div class="rules-actions">
+        <button class="exitBtn" type="button">Exit Quiz</button>
+        <button class="continueBtn" type="button">Continue →</button>
       </div>
-    </main>
+    </div>
+    <script src="script.js"></script>
   </body>
 </html>
