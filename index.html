@@ -9,9 +9,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   </head>
-  <body data-page="home">
-    <main class="home-card">
+  <body data-page="app">
+    <!-- start card -->
+    <div id="st" class="st home-card active">
         <div class="home-image">
           <img src="img/Question.svg" alt="">  
         </div>
@@ -27,9 +29,66 @@
           </section>
         </div>
         <div class="home-actions">
-          <button class="home-start-button" type="button">Start Quiz →</button>
+          <button class="startBtn" type="button">Start Quiz →</button>
         </div>
-      </main>
+    </div>
+
+    <!-- rules card-->
+    <div id="rl" class="rl rules-card" aria-label="Quiz rules">
+      <div class="rules-image">
+        <h1>Some Rules of this Quiz</h1>
+      </div>
+
+      <div class="rules-content">
+        <ol class="rules-list">
+          <li>You will have only <strong>15 seconds</strong> per each question.</li>
+          <li>Once you select your answer, it can't be undone.</li>
+          <li>You can't select any option once time goes off.</li>
+          <li>You can't exit from the Quiz while you're playing.</li>
+          <li>You'll get points on the basis of your correct answers.</li>
+        </ol>
+      </div>
+
+      <div class="rules-actions">
+        <button class="exitBtn" type="button">Exit Quiz</button>
+        <button class="continueBtn" type="button">Continue →</button>
+      </div>
+    </div>
+
+    <div id="qu" class="qu question-card" aria-label="Question 2 of 5">
+      <div class="question-image">
+        <header class="question-header">
+          <h1>Start Exam</h1>
+          <p class="question-timer" aria-label="Time left: 9 seconds">
+            <span class="question-timer-label">Time Left</span>
+            <time class="question-time" datetime="PT9S">09</time>
+          </p>
+        </header>
+        <div class="question-progress" aria-hidden="true"></div>
+      </div>
+
+      <div class="question-content">
+        <h2>2. What does CSS stand for?</h2>
+        <div class="question-options" role="list" aria-label="Answer options">
+          <div class="options" role="listitem"><span>Common Style Sheet</span></div>
+          <div class="options wrong" role="listitem">
+            <span>Colorful Style Sheet</span>
+            <i class="question-answer-state fa-solid fa-circle-xmark" role="img" aria-label="Incorrect answer"></i>
+          </div>
+          <div class="options" role="listitem"><span>Computer Style Sheet</span></div>
+          <div class="options correct" role="listitem">
+            <span>Cascading Style Sheet</span>
+            <i class="question-answer-state fa-solid fa-circle-check" role="img" aria-label="Correct answer"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="question-actions">
+        <p class="question-count">2 of 5 Questions</p>
+        <button class="nextBtn" type="button">Next Question →</button>
+      </div>
+    </div>
     <script src="script.js"></script>
+    <script src="question.js"></script>
   </body>
 </html>

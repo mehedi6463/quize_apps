@@ -46,6 +46,25 @@ body[data-page] {
   padding: 16px;
 }
 
+body[data-page="app"] .home-card,
+body[data-page="app"] .rules-card,
+body[data-page="app"] .question-card {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+body[data-page="app"] .home-card.active,
+body[data-page="app"] .rules-card.active,
+body[data-page="app"] .question-card.active {
+  visibility: visible;
+  opacity: 1;
+  z-index: 1;
+  pointer-events: auto;
+  animation: card-enter 250ms ease-out;
+}
+
 .home-card,
 .rules-card,
 .question-card {
@@ -68,7 +87,6 @@ body[data-page] {
   display: block;
   width: 100%;
 }
-
 .home-card h1,
 .home-card h2,
 .home-card h3,
@@ -102,9 +120,10 @@ body[data-page] {
   margin-top: 20px;
 }
 
-.home-start-button,
+.startBtn,
 .exitBtn,
 .continueBtn,
+.nextBtn,
 .question-next-button {
   display: grid;
   width: 150px;
@@ -121,18 +140,15 @@ body[data-page] {
   transition: background-color 0.3s ease-in-out;
 }
 
-.home-start-button:hover,
+.startBtn:hover,
 .exitBtn:hover,
 .continueBtn:hover,
+.nextBtn:hover,
 .question-next-button:hover {
   background: var(--accent-hover);
 }
 
-.rules-card.active {
-  animation: rules-card-enter 250ms ease-out;
-}
-
-@keyframes rules-card-enter {
+@keyframes card-enter {
   from {
     opacity: 0;
     transform: translateY(8px);
@@ -144,7 +160,7 @@ body[data-page] {
   }
 }
 
-.home-start-button {
+.startBtn {
   position: absolute;
   right: 0;
   bottom: 0;
@@ -245,10 +261,9 @@ body[data-page] {
   display: grid;
   gap: 16px;
   margin-top: 26px;
-  list-style: none;
 }
 
-.question-option {
+.options {
   display: flex;
   min-height: 60px;
   align-items: center;
@@ -262,13 +277,13 @@ body[data-page] {
   line-height: 1.4;
 }
 
-.question-option--wrong {
+.options.wrong {
   border-color: var(--answer-wrong-border);
   background: var(--answer-wrong-background);
   color: var(--answer-wrong-text);
 }
 
-.question-option--correct {
+.options.correct {
   border-color: var(--answer-correct-border);
   background: var(--answer-correct-background);
   color: var(--answer-correct-text);
@@ -292,6 +307,7 @@ body[data-page] {
   font-size: 14px;
 }
 
+.nextBtn,
 .question-next-button {
   position: absolute;
   right: 0;
