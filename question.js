@@ -54,4 +54,15 @@ let questions = [
         ],
         answer: 0
     },
+    {
+        number: 6,
+        question: "What does JSON stand for?",
+        options: [
+            "JavaScript Object Notation",
+            "Java Source Notation",
+            "Just Script Object Notation",
+            "JavaScript Oriented Notation"
+        ],
+        answer: 0
+    }
 ];

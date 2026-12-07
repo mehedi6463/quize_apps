@@ -2,6 +2,7 @@
 const startCard = document.querySelector("#st");
 const rulesCard = document.querySelector("#rl");
 const questionCard = document.querySelector("#qu");
+const nextBtn = document.querySelector(".nextBtn");
 
 //function to show the card passed as an argument and hide the current active card
 function showCard(card) {
@@ -14,24 +15,34 @@ document.querySelector(".startBtn").onclick = () => showCard(rulesCard);
 document.querySelector(".exitBtn").onclick = () => showCard(startCard);
 document.querySelector(".continueBtn").onclick = () => {
   showCard(questionCard);
-  showQuestion(0);
-  showQuestionAnswers(0);}
+  counter = 0;
+  showQuestion(counter);
+};
 
+let counter = 0;
+nextBtn.onclick = () => {
+  if (counter < questions.length - 1) {
+    counter ++;
+    showQuestion(counter);
+  }else {
+    alert("You have completed the quiz!");
+  }
+};
 
-//selecting the question and answer elements from the DOM
 function showQuestion(index) {
+  let optionTag = "";
 
-  //selecting the question text element from the DOM
-  const questionText = document.querySelector(".question-content");
-  let questionTag = "<h2>"+ questions[index].number + ": " + questions[index].question + "</h2>";
-  questionText.innerHTML = questionTag;
-}
+  for (let i = 0; i < questions[index].options.length; i++) {
+    optionTag += "<div class='question-options' role='listitem'>Option " + (i + 1) + " : " +
+      questions[index].options[i] + "</div>";
+  }
 
-//function to show the answer options for the question passed as an argument
-function showQuestionAnswers(index) {
+  document.querySelector(".question-text").innerHTML =
+    questions[index].number + ": " + questions[index].question;
+  document.querySelector(".question-option-list").innerHTML = optionTag;
 
-  //selecting the question text element from the DOM
-  const questionText = document.querySelector(".question-options");
-  let questionTag = "<div class='options wrong' role='listitem'>"+ options[index].options + "</div>";
-  questionText.innerHTML = questionTag;
+  const countQuestion = document.querySelector(".countQuestion");
+  countQuestion.innerHTML = "<p>Q. " + (index + 1) + " of " + questions.length + "</p>";
+
+
 }
