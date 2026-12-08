@@ -8,7 +8,7 @@ let questions = [
             "Computer Style Sheet",
             "Cascading Style Sheet"
         ],
-        answer: 3
+        answer: 'Cascading Style Sheet'
     },
     {
         number: 2,
@@ -19,7 +19,7 @@ let questions = [
             "Home Tool Markup Language",
             "Hyperlink and Text Markup Language"
         ],
-        answer: 0
+        answer: 'Hyper Text Markup Language'
     },
     {
         number: 3,
@@ -30,7 +30,7 @@ let questions = [
             "JustScript",
             "JavaStyle"
         ],
-        answer: 0
+        answer: 'JavaScript'
     },
     {
         number: 4,
@@ -41,7 +41,7 @@ let questions = [
             "Document Oriented Model",
             "Data Oriented Model"
         ],
-        answer: 0
+        answer: 'Document Object Model'
     },
     {
         number: 5,
@@ -52,7 +52,7 @@ let questions = [
             "Automated Process Integration",
             "Application Process Interface"
         ],
-        answer: 0
+        answer: 'Application Programming Interface'
     },
     {
         number: 6,
@@ -63,6 +63,6 @@ let questions = [
             "Just Script Object Notation",
             "JavaScript Oriented Notation"
         ],
-        answer: 0
+        answer: 'JavaScript Object Notation'
     }
 ];
