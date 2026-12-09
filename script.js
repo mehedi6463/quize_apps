@@ -34,7 +34,7 @@ function showQuestion(index) {
   let optionTag = "";
 
   for (let i = 0; i < questions[index].options.length; i++) {
-    optionTag += "<div class='question-options' role='listitem'>Option " + (i + 1) + " : " +
+    optionTag += "<div class='question-options' role='listitem'>" + (i + 1) + " : " +
       questions[index].options[i] + "</div>";
   }
 
@@ -58,10 +58,17 @@ function showQuestion(index) {
 function optionSelected(answer) {
   const userAnswer = answer.textContent.split(": ")[1];
   const correctAnswer = questions[counter].answer;
+  let allOptions = question-options.children;
 
   if (userAnswer === correctAnswer) {
+    answer.classList.add("correct");
     alert("Yes, " + correctAnswer + " is correct answer!");
   } else {
+    answer.classList.add("incorrect");
     alert("No, " + correctAnswer + " is the correct answer!");
+  }
+
+  for(let i=0; i < allOptions.length; i++) {
+    allOptions[i].classList.add("disabled");
   }
 }

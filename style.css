@@ -281,6 +281,19 @@ body[data-page="app"] .question-card.active {
   box-shadow: #67b367 0px 2px 10px 0px;
   transition: all 0.3s ease-in-out;
 }
+.question-options.correct{
+  background: #0ed95c50;
+  border: 1px solid #18ec5b;
+  box-shadow: #2ef477 0px 2px 10px 0px;
+}
+.question-options.incorrect{
+  background: #f5404063;
+  border: 1px solid #ca3131;
+  box-shadow: #f44859 0px 2px 10px 0px;
+}
+.question-options.disabled{
+  pointer-events: none;
+}
 .options {
   display: flex;
   min-height: 60px;
