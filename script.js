@@ -4,11 +4,16 @@ let rulesCard = document.querySelector("#rl");
 let questionCard = document.querySelector("#qu");
 let nextBtn = document.querySelector(".nextBtn");
 
+let timeCount = document.querySelector(".TimeCount .second");
+
 //function to show the card passed as an argument and hide the current active card
 function showCard(card) {
   document.querySelector(".active").classList.remove("active");
   card.classList.add("active");
 }
+let counter = 0;
+let timerInterval;
+let timeLeft = 15;
 
 //event listeners for the buttons to show the respective cards
 document.querySelector(".startBtn").onclick = () => showCard(rulesCard);
@@ -17,14 +22,20 @@ document.querySelector(".continueBtn").onclick = () => {
   showCard(questionCard);
   counter = 0;
   showQuestion(counter);
+  startTimer(timeLeft);
 };
 
 //question counter to keep track of the current question index
-let counter = 0;
+
+
+
+//event listener for the next button to show the next question
 nextBtn.onclick = () => {
   if (counter < questions.length - 1) {
     counter ++;
     showQuestion(counter);
+    clearInterval(timerInterval);
+    startTimer(timeLeft);
   }else {
     alert("You have completed the quiz!");
   }
@@ -57,6 +68,7 @@ function showQuestion(index) {
 
 //function to check the selected option and show the result
 function optionSelected(answer) {
+  clearInterval(timerInterval);
   const userAnswer = answer.textContent.split(": ")[1];
   const correctAnswer = questions[counter].answer;
   const allOptions = answer.parentElement.children;
@@ -74,5 +86,20 @@ function optionSelected(answer) {
     }
 
     option.classList.add("disabled");
+  }
+}
+function startTimer(duration) {
+  timerInterval = setInterval(timer, 1000);
+
+  function timer() {
+    timeCount.textContent = duration;
+    duration--;
+    if (duration < 10) {
+      timeCount.textContent = "0" + duration;
+    }
+    if (duration < 0) {
+      clearInterval(timerInterval);
+      timeCount.textContent = "00";
+    }
   }
 }
