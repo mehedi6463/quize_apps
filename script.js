@@ -5,6 +5,7 @@ let questionCard = document.querySelector("#qu");
 let nextBtn = document.querySelector(".nextBtn");
 
 let timeCount = document.querySelector(".TimeCount .second");
+let timeLine = document.querySelector(".question-progress");
 
 //function to show the card passed as an argument and hide the current active card
 function showCard(card) {
@@ -14,6 +15,8 @@ function showCard(card) {
 let counter = 0;
 let timerInterval;
 let timeLeft = 15;
+let counterLine;
+let timeLineWidth = 0;
 
 //event listeners for the buttons to show the respective cards
 document.querySelector(".startBtn").onclick = () => showCard(rulesCard);
@@ -23,6 +26,7 @@ document.querySelector(".continueBtn").onclick = () => {
   counter = 0;
   showQuestion(counter);
   startTimer(timeLeft);
+  startTimerLine(0);
 };
 
 //question counter to keep track of the current question index
@@ -36,6 +40,12 @@ nextBtn.onclick = () => {
     showQuestion(counter);
     clearInterval(timerInterval);
     startTimer(timeLeft);
+
+    clearInterval(counterLine);
+    startTimerLine(timeLineWidth);
+
+    nextBtn.style.display = "none";
+
   }else {
     alert("You have completed the quiz!");
   }
@@ -69,6 +79,8 @@ function showQuestion(index) {
 //function to check the selected option and show the result
 function optionSelected(answer) {
   clearInterval(timerInterval);
+  clearInterval(counterLine);
+  
   const userAnswer = answer.textContent.split(": ")[1];
   const correctAnswer = questions[counter].answer;
   const allOptions = answer.parentElement.children;
@@ -87,6 +99,7 @@ function optionSelected(answer) {
 
     option.classList.add("disabled");
   }
+  nextBtn.style.display = "block";
 }
 function startTimer(duration) {
   timerInterval = setInterval(timer, 1000);
@@ -100,6 +113,21 @@ function startTimer(duration) {
     if (duration < 0) {
       clearInterval(timerInterval);
       timeCount.textContent = "00";
+    }
+  }
+}
+
+function startTimerLine(time) {
+  timeLine.style.width = "0%";
+  counterLine = setInterval(timer, 50);
+
+  function timer() {
+    time += 0.05;
+    if (time >= timeLeft) {
+      timeLine.style.width = "100%";
+      clearInterval(counterLine);
+    } else {
+      timeLine.style.width = (time / timeLeft) * 100 + "%";
     }
   }
 }
