@@ -12,43 +12,60 @@ function showCard(card) {
   document.querySelector(".active").classList.remove("active");
   card.classList.add("active");
 }
+
 let counter = 0;
 let timerInterval;
 let timeLeft = 15;
 let counterLine;
 let timeLineWidth = 0;
+let userScore = 0;
+
+// result card btn variables
+let resultBox = document.querySelector(".result-card");
+let restStartBtn = document.querySelector(".restartBtn");
+let exitExam = document.querySelector(".exitExam");
+
+function startQuiz() {
+  clearInterval(timerInterval);
+  clearInterval(counterLine);
+  counter = 0;
+  userScore = 0;
+  nextBtn.style.display = "none";
+  showCard(questionCard);
+  showQuestion(counter);
+  timeCount.textContent = String(timeLeft).padStart(2, "0");
+  startTimer(timeLeft);
+  startTimerLine(0);
+}
 
 //event listeners for the buttons to show the respective cards
 document.querySelector(".startBtn").onclick = () => showCard(rulesCard);
 document.querySelector(".exitBtn").onclick = () => showCard(startCard);
-document.querySelector(".continueBtn").onclick = () => {
-  showCard(questionCard);
-  counter = 0;
-  showQuestion(counter);
-  startTimer(timeLeft);
-  startTimerLine(0);
+document.querySelector(".continueBtn").onclick = startQuiz;
+restStartBtn.onclick = startQuiz;
+exitExam.onclick = () => {
+  clearInterval(timerInterval);
+  clearInterval(counterLine);
+  showCard(startCard);
 };
-
-//question counter to keep track of the current question index
-
 
 
 //event listener for the next button to show the next question
 nextBtn.onclick = () => {
-  if (counter < questions.length - 1) {
-    counter ++;
-    showQuestion(counter);
-    clearInterval(timerInterval);
-    startTimer(timeLeft);
-
-    clearInterval(counterLine);
-    startTimerLine(timeLineWidth);
-
-    nextBtn.style.display = "none";
-
-  }else {
-    alert("You have completed the quiz!");
+  if (counter === questions.length - 1) {
+    showResultCard();
+    return;
   }
+
+  counter++;
+  showQuestion(counter);
+  clearInterval(timerInterval);
+  startTimer(timeLeft);
+
+  clearInterval(counterLine);
+  startTimerLine(timeLineWidth);
+
+  nextBtn.style.display = "none";
 };
 
 //function to show the question and options based on the index passed as an argument
@@ -86,6 +103,8 @@ function optionSelected(answer) {
   const allOptions = answer.parentElement.children;
 
   if (userAnswer === correctAnswer) {
+      userScore += 1;
+      console.log(userScore);
     answer.classList.add("correct");
   } else {
     answer.classList.add("incorrect");
@@ -101,6 +120,27 @@ function optionSelected(answer) {
   }
   nextBtn.style.display = "block";
 }
+//function to show the result card and hide the question card
+function showResultCard() {
+  resultBox.classList.add("active");
+  questionCard.classList.remove("active");
+
+  const scoreText = resultBox.querySelector(".result-text");
+
+  if (userScore >= 3) {
+    let scoreTag = "Congratulations! You got <span class='correct-answers'>" + userScore +
+      "</span> out of <span class='total-questions'>" + questions.length +
+      "</span> questions correct.";
+    scoreText.innerHTML = scoreTag;
+  } else {
+    let scoreTag = "You got <span class='correct-answers'>" + userScore +
+      "</span> out of <span class='total-questions'>" + questions.length +
+      "</span> questions correct. Keep practicing!";
+    scoreText.innerHTML = scoreTag;
+  }
+}
+
+//function to start the timer and update the time count
 function startTimer(duration) {
   timerInterval = setInterval(timer, 1000);
 
@@ -113,10 +153,15 @@ function startTimer(duration) {
     if (duration < 0) {
       clearInterval(timerInterval);
       timeCount.textContent = "00";
+      document.querySelectorAll(".question-options").forEach((option) => {
+        option.classList.add("disabled");
+      });
+      nextBtn.style.display = "block";
     }
   }
 }
 
+//function to start the timer line and update the width of the line
 function startTimerLine(time) {
   timeLine.style.width = "0%";
   counterLine = setInterval(timer, 50);

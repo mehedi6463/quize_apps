@@ -48,16 +48,18 @@ body[data-page] {
 
 body[data-page="app"] .home-card,
 body[data-page="app"] .rules-card,
-body[data-page="app"] .question-card {
+body[data-page="app"] .question-card,
+body[data-page="app"] .result-card{
   grid-area: 1 / 1;
   visibility: hidden;
-  opacity: 0;
+  opacity: 1;
   pointer-events: none;
 }
 
 body[data-page="app"] .home-card.active,
 body[data-page="app"] .rules-card.active,
-body[data-page="app"] .question-card.active {
+body[data-page="app"] .question-card.active,
+body[data-page="app"] .result-card.active {
   visibility: visible;
   opacity: 1;
   z-index: 1;
@@ -78,6 +80,84 @@ body[data-page="app"] .question-card.active {
   box-shadow: var(--card-shadow);
 }
 
+.result-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(400px, calc(100vw - 32px));
+  height: 580px;
+  overflow: hidden;
+  border: 2px solid rgb(6 7 11 / 10%);
+  border-radius: 40px;
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+  opacity: 1;
+}
+
+.result-image {
+  width: 100%;
+}
+
+.result-image img {
+  display: block;
+  width: 100%;
+}
+
+.result-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding: var(--card-padding) var(--card-padding) 80px;
+  text-align: center;
+}
+
+.result-card h3 {
+  margin: 0;
+  font-size: var(--heading-size);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.result-text {
+  margin-top: 0;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.correct-answers,
+.total-questions {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.result-actions {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.restartBtn {
+  display: grid;
+  width: 150px;
+  height: 50px;
+  place-items: center;
+  border: 0;
+  background: var(--accent);
+  color: var(--surface);
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background-color 0.3s ease-in-out;
+}
+
+.restartBtn:hover {
+  background: var(--accent-hover);
+}
+
 .home-image,
 .question-image {
   width: 100%;
@@ -87,6 +167,7 @@ body[data-page="app"] .question-card.active {
   display: block;
   width: 100%;
 }
+
 .home-card h1,
 .home-card h2,
 .home-card h3,
@@ -122,6 +203,7 @@ body[data-page="app"] .question-card.active {
 
 .startBtn,
 .exitBtn,
+.exitExam,
 .continueBtn,
 .nextBtn,
 .question-next-button {
@@ -130,7 +212,6 @@ body[data-page="app"] .question-card.active {
   height: 50px;
   place-items: center;
   border: 0;
-  border-radius: 40px 0 40px 0;
   background: var(--accent);
   color: var(--surface);
   cursor: pointer;
@@ -142,10 +223,24 @@ body[data-page="app"] .question-card.active {
 
 .startBtn:hover,
 .exitBtn:hover,
+.exitExam:hover,
 .continueBtn:hover,
 .nextBtn:hover,
 .question-next-button:hover {
   background: var(--accent-hover);
+}
+
+.rules-actions .exitBtn,
+.result-actions .restartBtn {
+  border-radius: 0 40px 0 0;
+}
+
+.startBtn,
+.rules-actions .continueBtn,
+.nextBtn,
+.question-next-button,
+.result-actions .exitExam {
+  border-radius: 40px 0 0 0;
 }
 
 @keyframes card-enter {
@@ -201,14 +296,6 @@ body[data-page="app"] .question-card.active {
   left: 0;
   display: flex;
   justify-content: space-between;
-}
-
-.exitBtn {
-  border-radius: 0 40px 0 40px;
-}
-
-.continueBtn {
-  border-radius: 40px 0 40px;
 }
 
 .question-image {
